@@ -20,6 +20,7 @@ jobs:
           - yamtrack
           - yamtrack-git
           - ab-download-manager
+          - solidcraft
       fail-fast: false # If one package fails, keep building the others!
     
     runs-on: ubuntu-latest
