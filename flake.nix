@@ -3,16 +3,23 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+    ## Other flakes
+    
+    solidcraft.url = "github:tangency-labs/solidcraft";
   };
 
-  outputs = { self, nixpkgs }:
+  outputs = { self, nixpkgs, solidcraft }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" ];
       forEachSystem = nixpkgs.lib.genAttrs systems;
     in {
       # 1. EXPORT OVERLAY
-      overlays.default = import ./pkgs/default.nix;
-
+      # overlays.default = import ./pkgs/default.nix;
+      overlays.default = final: prev:
+        (import ./pkgs/default.nix final prev) // {
+          solidcraft = solidcraft.packages.${prev.stdenv.hostPlatform.system}.solidcraft;
+        };
       # 2. EXPORT ALL PACKAGES ACTUALLY IN THIS REPO
       packages = forEachSystem (system:
         let
@@ -34,6 +41,8 @@
           yamtrack-git = pkgs.callPackage ./pkgs/yamtrack/yamtrack-git.nix { };
           ab-download-manager = pkgs.callPackage ./pkgs/ab-download-manager/package.nix { };
           komf = pkgs.callPackage ./pkgs/komf/package.nix { };
+
+          solidcraft = solidcraft.packages.${system}.solidcraft;
         }
       );
 
