@@ -15,7 +15,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, solidcraft, matugen, linux-wallpaper-engine, ... }@inputs:
+  outputs = { self, nixpkgs, solidcraft, matugen, linux-wallpaper-engine, quickshell, ... }@inputs:
     let
       systems = [ "x86_64-linux" "aarch64-linux" ];
       forEachSystem = nixpkgs.lib.genAttrs systems;
