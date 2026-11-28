@@ -5,11 +5,14 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     ## Other flakes
-    
     solidcraft.url = "github:tangency-labs/solidcraft";
     linux-wallpaper-engine.url = "github:jagrat7/linux-wallpaper-engine";
     psysonic.url = "github:Psysonic/psysonic";
     matugen.url = "github:/InioX/Matugen";
+    quickshell = {
+      url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, ... }@inputs:
@@ -48,6 +51,7 @@
           solidcraft = solidcraft.packages.${system}.solidcraft;
           linux-wallpaper-engine = linux-wallpaper-engine.packages.${system}.default;
           matugen = matugen.packages.${system}.default;
+          quickshell = quickshell.packages.${.system}.default;
         }
       );
 
