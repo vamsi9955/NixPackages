@@ -29,6 +29,7 @@ jobs:
           - linux-wallpaper-engine
           - matugen
           - quickshell
+          - psysonic
       fail-fast: false # If one package fails, keep building the others!
     
     runs-on: ubuntu-latest

@@ -28,6 +28,7 @@
           linux-wallpaper-engine = linux-wallpaper-engine.packages.${prev.stdenv.hostPlatform.system}.default;
           matugen = matugen.packages.${prev.stdenv.hostPlatform.system}.default;
           quickshell = quickshell.packages.${prev.stdenv.hostPlatform.system}.default;
+          psysonic = psysonic.packages.${pkgs.stdenv.hostPlatform.system}.psysonic;
         };
       # 2. EXPORT ALL PACKAGES ACTUALLY IN THIS REPO
       packages = forEachSystem (system:
@@ -53,6 +54,7 @@
 
           solidcraft = solidcraft.packages.${system}.solidcraft;
           linux-wallpaper-engine = linux-wallpaper-engine.packages.${system}.default;
+          psysonic = psysonic.packages.${system}.psysonic;
           matugen = matugen.packages.${system}.default;
           quickshell = quickshell.packages.${system}.default;
         }
