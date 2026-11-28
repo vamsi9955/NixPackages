@@ -12,7 +12,7 @@
     matugen.url = "github:/InioX/Matugen";
   };
 
-  outputs = { self, nixpkgs, solidcraft }:
+  outputs = { self, nixpkgs, ... }@inputs:
     let
       systems = [ "x86_64-linux" "aarch64-linux" ];
       forEachSystem = nixpkgs.lib.genAttrs systems;
