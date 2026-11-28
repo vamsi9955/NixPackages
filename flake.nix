@@ -28,7 +28,7 @@
           linux-wallpaper-engine = linux-wallpaper-engine.packages.${prev.stdenv.hostPlatform.system}.default;
           matugen = matugen.packages.${prev.stdenv.hostPlatform.system}.default;
           quickshell = quickshell.packages.${prev.stdenv.hostPlatform.system}.default;
-          psysonic = psysonic.packages.${pkgs.stdenv.hostPlatform.system}.psysonic;
+          psysonic = psysonic.packages.${prev.stdenv.hostPlatform.system}.psysonic;
         };
       # 2. EXPORT ALL PACKAGES ACTUALLY IN THIS REPO
       packages = forEachSystem (system:
