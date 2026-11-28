@@ -7,6 +7,9 @@
     ## Other flakes
     
     solidcraft.url = "github:tangency-labs/solidcraft";
+    linux-wallpaper-engine.url = "github:jagrat7/linux-wallpaper-engine";
+    psysonic.url = "github:Psysonic/psysonic";
+    matugen.url = "github:/InioX/Matugen";
   };
 
   outputs = { self, nixpkgs, solidcraft }:
@@ -43,6 +46,8 @@
           komf = pkgs.callPackage ./pkgs/komf/package.nix { };
 
           solidcraft = solidcraft.packages.${system}.solidcraft;
+          linux-wallpaper-engine = linux-wallpaper-engine.packages.${system}.default;
+          matugen = matugen.packages.${system}.default;
         }
       );
 

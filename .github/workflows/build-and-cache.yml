@@ -1,6 +1,11 @@
 name: Build and Cache Packages
 
 on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "0 6 * * *"
   workflow_dispatch:
 
 jobs:
@@ -21,6 +26,8 @@ jobs:
           - yamtrack-git
           - ab-download-manager
           - solidcraft
+          - linux-wallpaper-engine
+          - matugen
       fail-fast: false # If one package fails, keep building the others!
     
     runs-on: ubuntu-latest
