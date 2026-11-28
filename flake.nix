@@ -51,7 +51,7 @@
           solidcraft = solidcraft.packages.${system}.solidcraft;
           linux-wallpaper-engine = linux-wallpaper-engine.packages.${system}.default;
           matugen = matugen.packages.${system}.default;
-          quickshell = quickshell.packages.${.system}.default;
+          quickshell = quickshell.packages.${system}.default;
         }
       );
 
