@@ -15,7 +15,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, ... }@inputs:
+  outputs = { self, nixpkgs, solidcraft, matugen, linux-wallpaper-engine, ... }@inputs:
     let
       systems = [ "x86_64-linux" "aarch64-linux" ];
       forEachSystem = nixpkgs.lib.genAttrs systems;
@@ -25,6 +25,9 @@
       overlays.default = final: prev:
         (import ./pkgs/default.nix final prev) // {
           solidcraft = solidcraft.packages.${prev.stdenv.hostPlatform.system}.solidcraft;
+          linux-wallpaper-engine = linux-wallpaper-engine.packages.${prev.stdenv.hostPlatform.system}.default;
+          matugen = matugen.packages.${prev.stdenv.hostPlatform.system}.default;
+          quickshell = quickshell.packages.${prev.stdenv.hostPlatform.system}.default;
         };
       # 2. EXPORT ALL PACKAGES ACTUALLY IN THIS REPO
       packages = forEachSystem (system:
