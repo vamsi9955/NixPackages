@@ -3,13 +3,13 @@
 buildNpmPackage rec {
   pname = "omni-tools";
   # Make sure this version string matches what nix-update expects!
-  version = "0.7.0-unstable-2026-10-24"; 
+  version = "0.7.0-unstable-2026-12-07"; 
 
   src = fetchFromGitHub {
     owner = "iib0011";
     repo = "omni-tools";
-    rev = "9244e02923d99cde143ddd5b8d761d9ed0997da4";
-    hash = "sha256-XQ4MwFAU5gNjQ6b1o7iQnReyAl7uHjDRgs1P3w6gzxc=";
+    rev = "4baafd13821f507572e63387fef481f78d86761b";
+    hash = "sha256-9kCgWNotdzh6ZacHy2mh0OctrWDuOWFmBUUEnFYAXy8=";
   };
 
   npmDepsHash = "sha256-TPCrMwMGEJB3AquXyB+Ypl2dpgSH8QXK+UX+HSd9BkY=";
