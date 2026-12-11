@@ -8,8 +8,8 @@ buildNpmPackage rec {
   src = fetchFromGitHub {
     owner = "iib0011";
     repo = "omni-tools";
-    rev = "4baafd13821f507572e63387fef481f78d86761b";
-    hash = "sha256-9kCgWNotdzh6ZacHy2mh0OctrWDuOWFmBUUEnFYAXy8=";
+    rev = "18e02bac593b7b3d91a8932b5b23d9a409033529";
+    hash = "sha256-MbAhS35PTaTWH9FbmLt+EPgSWtPaAeQTa2EbpbbK30o=";
   };
 
   npmDepsHash = "sha256-TPCrMwMGEJB3AquXyB+Ypl2dpgSH8QXK+UX+HSd9BkY=";
