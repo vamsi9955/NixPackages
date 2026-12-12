@@ -14,11 +14,11 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "grimmory";
-  version = "3.5.1";
+  version = "3.6.0";
 
   src = fetchurl {
-    url = "https://github.com/grimmory-tools/grimmory/releases/download/v3.5.1/grimmory.jar";
-    hash = "sha256-K86knEGLLT7dVPrev7gfZtsg7T/IQn8uT3zO3L2fRSk=";
+    url = "https://github.com/grimmory-tools/grimmory/releases/download/v3.6.0/grimmory.jar";
+    hash = "sha256-sBqoiWoQVEqXYQ9mcKDAheDO+fqk7k6kTCFOFi22YKo=";
   };
 
   nativeBuildInputs = [
