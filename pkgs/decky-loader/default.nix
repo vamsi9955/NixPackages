@@ -10,13 +10,13 @@
 }:
 python3.pkgs.buildPythonPackage rec {
   pname = "decky-loader";
-  version = "3.3.1";
+  version = "4.0.0";
 
   src = fetchFromGitHub {
     owner = "SteamDeckHomebrew";
     repo = "decky-loader";
     rev = "v${version}";
-    hash = "sha256-Dm/O4ChRH3qKisJXdhiByTMOf4AfvBoEL8xroJ737tU=";
+    hash = "sha256-zsEwAj44ZZSJRuge2xCBYXE5By24YdNJBl2KBSU4UTA=";
   };
 
   # confuses our pnpm tooling
@@ -31,7 +31,7 @@ pnpmDeps = fetchPnpmDeps {
       rm pnpm-workspace.yaml
     '';
     sourceRoot = "${src.name}/frontend";
-    hash = "sha256-1hPnLsV8i56JRCg2/sQLgnmMJHBWBpu41zzIeuO28FA=";
+    hash = "sha256-cyttkpYgSz7kjZOsZ4ZFK7s2Ul+9Aetfy9vC+J9cxqg=";
   };
   pyproject = true;
 
