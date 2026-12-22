@@ -10,13 +10,13 @@
 }:
 
 let
-  version = "1.6.2"; # Latest stable release
+  version = "1.6.3"; # Latest stable release
 
   src = fetchFromGitHub {
     owner = "jordan-dalby";
     repo = "ByteStash";
     rev = "v${version}";
-    hash = "sha256-9xEVcjp7jCHtSWmLsGV/aCaoZMtesR5BpY3UlrmsJVw="; 
+    hash = "sha256-Cu8Us4bUSZ8eqOrEUqBXI15S8pej4LxOTqL0/cwKbfQ="; 
   };
 
   # The exact hash you successfully generated!
