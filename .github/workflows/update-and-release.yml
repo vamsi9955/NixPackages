@@ -196,6 +196,6 @@ jobs:
 
   build-and-cache:
     needs: update-and-release
-    if: needs.update-and-release.outputs.should_build == 'true'
+    # if: needs.update-and-release.outputs.should_build == 'true'
     uses: ./.github/workflows/build-and-cache.yml
     secrets: inherit
