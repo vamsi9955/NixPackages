@@ -40,7 +40,6 @@ python3.pkgs.buildPythonPackage rec {
     hash = "sha256-cyttkpYgSz7kjZOsZ4ZFK7s2Ul+9Aetfy9vC+J9cxqg=";
   };
   pyproject = true;
-  pythonRelaxDeps = true;
   pnpmRoot = "frontend";
 
   nativeBuildInputs = [
@@ -85,11 +84,7 @@ python3.pkgs.buildPythonPackage rec {
     ])
   ];
 
-  pythonRelaxDeps = [
-    "aiohttp-cors"
-    "packaging"
-    "watchdog"
-  ];
+  pythonRelaxDeps = true;
 
   passthru.python = python3;
 
