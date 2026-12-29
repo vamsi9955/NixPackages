@@ -1,11 +1,7 @@
 name: Build and Cache Packages
 
 on:
-  push:
-    branches:
-      - main
-  schedule:
-    - cron: "0 6 * * *"
+  workflow_call:
   workflow_dispatch:
 
 jobs:
@@ -13,7 +9,8 @@ jobs:
     strategy:
       matrix:
         # List all packages exposed in your flake.nix
-        package: 
+        package:
+          - archivebox
           - grimmory
           - bytestash
           # - bookorbit
@@ -25,22 +22,25 @@ jobs:
           - yamtrack
           - yamtrack-git
           - ab-download-manager
+          - komf
           - solidcraft
           - linux-wallpaper-engine
           - matugen
           - quickshell
           - psysonic
       fail-fast: false # If one package fails, keep building the others!
-    
+
     runs-on: ubuntu-latest
     steps:
       - name: Free Disk Space
         uses: jlumbroso/free-disk-space@v1.3.1
         with:
           swap-storage: false
-        
+
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main # Always fetch the commits just pushed by update-and-release
 
       - name: Install Nix
         uses: cachix/install-nix-action@v25
@@ -51,7 +51,9 @@ jobs:
         uses: cachix/cachix-action@v14
         with:
           name: vamsi9955
-          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
+          authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
 
       - name: Build Package
+        env:
+          NIX_CONFIG: "access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}"
         run: nix build .#${{ matrix.package }} --print-build-logs

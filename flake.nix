@@ -3,27 +3,64 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-
+    ## Python uv.lock packaging (used by archivebox, and later yamtrack)
+    pyproject-nix = {
+      url = "github:pyproject-nix/pyproject.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    uv2nix = {
+      url = "github:pyproject-nix/uv2nix";
+      inputs.pyproject-nix.follows = "pyproject-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    pyproject-build-systems = {
+      url = "github:pyproject-nix/build-system-pkgs";
+      inputs.pyproject-nix.follows = "pyproject-nix";
+      inputs.uv2nix.follows = "uv2nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     ## Other flakes
     solidcraft.url = "github:tangency-labs/solidcraft";
     linux-wallpaper-engine.url = "github:jagrat7/linux-wallpaper-engine";
     psysonic.url = "github:Psysonic/psysonic";
-    matugen.url = "github:/InioX/Matugen";
+    matugen.url = "github:InioX/Matugen";
     quickshell = {
       url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { self, nixpkgs, solidcraft, matugen, linux-wallpaper-engine, quickshell, psysonic, ... }@inputs:
+  outputs =
+    {
+      self,
+      nixpkgs,
+      pyproject-nix,
+      uv2nix,
+      pyproject-build-systems,
+      solidcraft,
+      matugen,
+      linux-wallpaper-engine,
+      quickshell,
+      psysonic,
+      ...
+    }@inputs:
     let
-      systems = [ "x86_64-linux" "aarch64-linux" ];
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+      ];
       forEachSystem = nixpkgs.lib.genAttrs systems;
-    in {
+    in
+    {
       # 1. EXPORT OVERLAY
       # overlays.default = import ./pkgs/default.nix;
-      overlays.default = final: prev:
-        (import ./pkgs/default.nix final prev) // {
+      overlays.default =
+        final: prev:
+        (import ./pkgs/default.nix final prev)
+        // {
+          archivebox = prev.callPackage ./pkgs/archivebox/package.nix {
+            inherit pyproject-nix uv2nix pyproject-build-systems;
+          };
           solidcraft = solidcraft.packages.${prev.stdenv.hostPlatform.system}.solidcraft;
           linux-wallpaper-engine = linux-wallpaper-engine.packages.${prev.stdenv.hostPlatform.system}.default;
           matugen = matugen.packages.${prev.stdenv.hostPlatform.system}.default;
@@ -31,13 +68,15 @@
           psysonic = psysonic.packages.${prev.stdenv.hostPlatform.system}.psysonic;
         };
       # 2. EXPORT ALL PACKAGES ACTUALLY IN THIS REPO
-      packages = forEachSystem (system:
+      packages = forEachSystem (
+        system:
         let
           pkgs = import nixpkgs {
             inherit system;
             config.allowUnfree = true;
           };
-        in {
+        in
+        {
           grimmory = pkgs.callPackage ./pkgs/grimmory/package.nix { };
           bytestash = pkgs.callPackage ./pkgs/bytestash/package.nix { };
           # bookorbit = pkgs.callPackage ./pkgs/bookorbit/package.nix { };
@@ -51,7 +90,9 @@
           yamtrack-git = pkgs.callPackage ./pkgs/yamtrack/yamtrack-git.nix { };
           ab-download-manager = pkgs.callPackage ./pkgs/ab-download-manager/package.nix { };
           komf = pkgs.callPackage ./pkgs/komf/package.nix { };
-
+          archivebox = pkgs.callPackage ./pkgs/archivebox/package.nix {
+            inherit pyproject-nix uv2nix pyproject-build-systems;
+          };
           solidcraft = solidcraft.packages.${system}.solidcraft;
           linux-wallpaper-engine = linux-wallpaper-engine.packages.${system}.default;
           psysonic = psysonic.packages.${system}.psysonic;

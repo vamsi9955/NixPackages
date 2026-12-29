@@ -1,21 +1,24 @@
-{ lib
-, stdenv
-, fetchurl
-, autoPatchelfHook
-, makeWrapper
-, libx11
-, libxrender
-, libxext
-, libxtst
-, libxi
-, libxcursor
-, libglvnd
-, fontconfig
-, freetype
-, alsa-lib
-, zlib
-, wayland
-, libxkbcommon
+{
+  lib,
+  stdenv,
+  fetchurl,
+  autoPatchelfHook,
+  makeWrapper,
+  libx11,
+  libxrender,
+  libxext,
+  libxtst,
+  libxi,
+  libxcursor,
+  libglvnd,
+  fontconfig,
+  freetype,
+  alsa-lib,
+  zlib,
+  wayland,
+  libxkbcommon,
+  dbus,
+  systemdLibs,
 }:
 
 stdenv.mkDerivation rec {
@@ -27,22 +30,38 @@ stdenv.mkDerivation rec {
     hash = "sha256-Yv226OTWSgAMaTqtIv9o2UxuXAd1SPW6itQtkY1/9Lg=";
   };
 
-  nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
+  nativeBuildInputs = [
+    autoPatchelfHook
+    makeWrapper
+  ];
 
   buildInputs = [
     # X11 Fallback Libraries
-    libx11 libxrender libxext libxtst libxi libxcursor 
-    
+    libx11
+    libxrender
+    libxext
+    libxtst
+    libxi
+    libxcursor
+
     # Native Wayland & Graphics Libraries
-    wayland libxkbcommon libglvnd 
-    
-    # Fonts, Audio, and Core C++ Utils
-    fontconfig freetype alsa-lib zlib stdenv.cc.cc.lib
+    wayland
+    libxkbcommon
+    libglvnd
+
+    # Fonts, Audio, System Tray/Theme, and Core C++ Utils
+    fontconfig
+    freetype
+    alsa-lib
+    zlib
+    dbus
+    systemdLibs
+    stdenv.cc.cc.lib
   ];
 
   installPhase = ''
     runHook preInstall
-    
+
     mkdir -p $out/opt/ab-download-manager $out/bin $out/share/applications $out/share/pixmaps
     cp -r bin lib $out/opt/ab-download-manager/
     cp $out/opt/ab-download-manager/lib/ABDownloadManager.png $out/share/pixmaps/ab-download-manager.png

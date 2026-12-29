@@ -10,11 +10,12 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 jobs:
   update-and-release:
     runs-on: ubuntu-latest
+    outputs:
+      should_build: ${{ steps.update.outputs.should_build }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,12 +33,30 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
       - name: Process Updates
+        id: update
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NIX_CONFIG: "access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}"
         run: |
           UPDATED_COUNT=0
           SUMMARY_TEXT="## 📦 Packages Updated\n\n"
           CHANGELOG_TEXT=""
+          # ====================================================================
+          # 0. UPDATE FLAKE INPUTS (nixpkgs, uv2nix, external flakes)
+          # ====================================================================
+          echo "🔄 Updating flake.lock inputs..."
+          nix flake update || echo "⚠️ nix flake update failed, continuing with existing flake.lock..."
+
+          if ! git diff --quiet flake.lock; then
+            echo "✅ flake.lock updated"
+            git add flake.lock
+            git commit -m "chore: update flake.lock"
+            UPDATED_COUNT=$((UPDATED_COUNT + 1))
+            SUMMARY_TEXT+="- **flake.lock**: Updated flake inputs (\`nixpkgs\`, \`uv2nix\`, external flakes)\n"
+            CHANGELOG_TEXT+="\n---\n\n### 🔄 Flake Inputs Updated\n\nUpdated \`flake.lock\` to the latest revisions for \`nixpkgs\`, \`uv2nix\`, and external flake inputs.\n"
+          else
+            echo "⚡ flake.lock is already up-to-date."
+          fi
 
           # ====================================================================
           # 1. TAGGED SOURCE REPOS (Handled by nix-update)
@@ -46,6 +65,7 @@ jobs:
             ["decky-loader"]="SteamDeckHomebrew/decky-loader"
             ["bytestash"]="jordan-dalby/ByteStash"
             ["yamtrack"]="FuzzyGrim/Yamtrack"
+            ["archivebox"]="ArchiveBox/ArchiveBox"
           )
 
           for pkg in "${!TAGGED_REPOS[@]}"; do
@@ -152,11 +172,11 @@ jobs:
           done
 
           # ====================================================================
-          # 4. PUBLISH RELEASE
+          # 4. PUBLISH RELEASE & SIGNAL CACHIX BUILD
           # ====================================================================
           if [ $UPDATED_COUNT -gt 0 ]; then
             git push origin HEAD:main
-            
+
             LATEST_TAG=$(gh release view --json tagName -q .tagName 2>/dev/null || echo "v0")
             NEXT_TAG="v$((${LATEST_TAG#v} + 1))"
 
@@ -165,10 +185,17 @@ jobs:
 
             gh release create "$NEXT_TAG" --title "Release $NEXT_TAG" --notes-file "$NOTES_FILE"
             echo "🎉 Release $NEXT_TAG created successfully!"
-            
-            echo "Triggering Cachix Build Workflow..."
-            gh workflow run build-and-cache.yml
-
+            echo "should_build=true" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "push" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "All packages are up to date, queuing Cachix build..."
+            echo "should_build=true" >> "$GITHUB_OUTPUT"
           else
-            echo "All packages are up to date."
+            echo "All packages are up to date. Skipping Cachix build."
+            echo "should_build=false" >> "$GITHUB_OUTPUT"
           fi
+
+  build-and-cache:
+    needs: update-and-release
+    if: needs.update-and-release.outputs.should_build == 'true'
+    uses: ./.github/workflows/build-and-cache.yml
+    secrets: inherit
