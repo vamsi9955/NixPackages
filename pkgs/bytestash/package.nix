@@ -4,7 +4,7 @@
   stdenv,
   fetchFromGitHub,
   buildNpmPackage,
-  nodejs,
+  nodejs_24,
   python3,
   makeWrapper,
 }:
@@ -30,7 +30,7 @@ let
     inherit version src;
 
     npmDepsHash = sharedNpmDepsHash;
-    nodejs = nodejs;
+    nodejs = nodejs_24;
 
     npmWorkspace = "client";
 
@@ -52,7 +52,7 @@ buildNpmPackage {
   inherit version src;
 
   npmDepsHash = sharedNpmDepsHash;
-  nodejs = nodejs;
+  nodejs = nodejs_24;
 
   npmWorkspace = "server";
   dontNpmBuild = true;
@@ -85,7 +85,7 @@ buildNpmPackage {
 
     mkdir -p $out/bin
 
-    makeWrapper ${lib.getExe nodejs} $out/bin/bytestash \
+    makeWrapper ${lib.getExe nodejs_24} $out/bin/bytestash \
       --add-flags "$out/lib/bytestash/server/src/app.js" \
       --set NODE_ENV production
 

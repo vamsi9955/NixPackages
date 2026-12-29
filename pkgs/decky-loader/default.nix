@@ -1,12 +1,13 @@
-{ lib
-, fetchFromGitHub
-, nodejs
-, pnpm
-, fetchPnpmDeps
-, pnpmConfigHook
-, python3
-, coreutils
-, psmisc
+{
+  lib,
+  fetchFromGitHub,
+  nodejs,
+  pnpm,
+  fetchPnpmDeps,
+  pnpmConfigHook,
+  python3,
+  coreutils,
+  psmisc,
 }:
 python3.pkgs.buildPythonPackage rec {
   pname = "decky-loader";
@@ -23,9 +24,14 @@ python3.pkgs.buildPythonPackage rec {
   postPatch = ''
     rm frontend/pnpm-workspace.yaml
   '';
- 
-pnpmDeps = fetchPnpmDeps {
-    inherit pname version src pnpm;
+
+  pnpmDeps = fetchPnpmDeps {
+    inherit
+      pname
+      version
+      src
+      pnpm
+      ;
     fetcherVersion = 4;
     postPatch = ''
       rm pnpm-workspace.yaml
@@ -34,7 +40,7 @@ pnpmDeps = fetchPnpmDeps {
     hash = "sha256-cyttkpYgSz7kjZOsZ4ZFK7s2Ul+9Aetfy9vC+J9cxqg=";
   };
   pyproject = true;
-
+  pythonRelaxDeps = true;
   pnpmRoot = "frontend";
 
   nativeBuildInputs = [
@@ -49,7 +55,7 @@ pnpmDeps = fetchPnpmDeps {
     cd ../backend
   '';
 
-  build-system = with python3.pkgs; [ 
+  build-system = with python3.pkgs; [
     poetry-core
     poetry-dynamic-versioning
   ];
@@ -73,7 +79,10 @@ pnpmDeps = fetchPnpmDeps {
     "--prefix"
     "PATH"
     ":"
-    (lib.makeBinPath [ coreutils psmisc ])
+    (lib.makeBinPath [
+      coreutils
+      psmisc
+    ])
   ];
 
   pythonRelaxDeps = [

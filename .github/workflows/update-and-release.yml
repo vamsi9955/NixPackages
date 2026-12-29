@@ -18,12 +18,12 @@ jobs:
       should_build: ${{ steps.update.outputs.should_build }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
       - name: Install Nix
-        uses: cachix/install-nix-action@v25
+        uses: cachix/install-nix-action@v32
         with:
           nix_path: nixpkgs=channel:nixos-unstable
 
@@ -65,7 +65,7 @@ jobs:
           declare -A TAGGED_REPOS=(
             ["decky-loader"]="SteamDeckHomebrew/decky-loader"
             ["bytestash"]="jordan-dalby/ByteStash"
-            # ["yamtrack"]="FuzzyGrim/Yamtrack"
+            ["yamtrack"]="FuzzyGrim/Yamtrack"
             ["archivebox"]="ArchiveBox/ArchiveBox"
           )
 
@@ -105,7 +105,6 @@ jobs:
             ["mazanoke"]="civilblur/mazanoke|main"
             ["networking-toolbox"]="lissy93/networking-toolbox|main"
             ["omni-tools"]="iib0011/omni-tools|main"
-            # ["yamtrack-git"]="FuzzyGrim/Yamtrack|master"
           )
 
           for pkg in "${!ROLLING_REPOS[@]}"; do
