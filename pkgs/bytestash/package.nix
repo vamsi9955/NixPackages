@@ -4,7 +4,7 @@
   stdenv,
   fetchFromGitHub,
   buildNpmPackage,
-  nodejs_22,
+  nodejs,
   python3,
   makeWrapper,
 }:
@@ -16,11 +16,11 @@ let
     owner = "jordan-dalby";
     repo = "ByteStash";
     rev = "v${version}";
-    hash = "sha256-Cu8Us4bUSZ8eqOrEUqBXI15S8pej4LxOTqL0/cwKbfQ="; 
+    hash = "sha256-Cu8Us4bUSZ8eqOrEUqBXI15S8pej4LxOTqL0/cwKbfQ=";
   };
 
   # The exact hash you successfully generated!
-  sharedNpmDepsHash = "sha256-wGHDpD009iyx6aM6YRJ7LbpdMlwo9ix3Hpc+GwWtO0M="; 
+  sharedNpmDepsHash = "sha256-wGHDpD009iyx6aM6YRJ7LbpdMlwo9ix3Hpc+GwWtO0M=";
 
   # ---------------------------------------------------------
   # 1. Build the React Frontend
@@ -29,16 +29,16 @@ let
     pname = "bytestash-frontend";
     inherit version src;
 
-    npmDepsHash = sharedNpmDepsHash; 
-    nodejs = nodejs_22; 
+    npmDepsHash = sharedNpmDepsHash;
+    nodejs = nodejs;
 
     npmWorkspace = "client";
 
     installPhase = ''
       runHook preInstall
-      
+
       cp -r client/build $out
-      
+
       runHook postInstall
     '';
   };
@@ -50,9 +50,9 @@ in
 buildNpmPackage {
   pname = "bytestash";
   inherit version src;
-  
-  npmDepsHash = sharedNpmDepsHash; 
-  nodejs = nodejs_22;
+
+  npmDepsHash = sharedNpmDepsHash;
+  nodejs = nodejs;
 
   npmWorkspace = "server";
   dontNpmBuild = true;
@@ -85,7 +85,7 @@ buildNpmPackage {
 
     mkdir -p $out/bin
 
-    makeWrapper ${lib.getExe nodejs_22} $out/bin/bytestash \
+    makeWrapper ${lib.getExe nodejs} $out/bin/bytestash \
       --add-flags "$out/lib/bytestash/server/src/app.js" \
       --set NODE_ENV production
 

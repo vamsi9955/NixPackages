@@ -1,10 +1,10 @@
 # pkgs/it-tools/package.nix
-{ 
-  lib, 
-  stdenv, 
-  fetchFromGitHub, 
-  nodejs_22, 
-  pnpm, 
+{
+  lib,
+  stdenv,
+  fetchFromGitHub,
+  nodejs,
+  pnpm,
   fetchPnpmDeps,
   pnpmConfigHook,
 }:
@@ -18,35 +18,40 @@ stdenv.mkDerivation rec {
     repo = "it-tools";
     rev = "d505845f918e946ec300af7b36efc107e2f66e9e";
     # 1st Hash: The source code hash
-    hash = "sha256-dWVRiLbJ1X4yHT5yRcq+KaHmjjtc24yQg0jQvWTPNwU="; 
+    hash = "sha256-dWVRiLbJ1X4yHT5yRcq+KaHmjjtc24yQg0jQvWTPNwU=";
   };
 
   pnpmDeps = fetchPnpmDeps {
-    inherit pname version src pnpm;
+    inherit
+      pname
+      version
+      src
+      pnpm
+      ;
     fetcherVersion = 4;
     hash = "sha256-ju8YO0IHIGJtCi5TnxvfLUXcTqKWnTBKAGFBhzQJTok=";
   };
 
   nativeBuildInputs = [
-    nodejs_22
+    nodejs
     pnpm
     pnpmConfigHook
   ];
 
   buildPhase = ''
     runHook preBuild
-    
+
     pnpm run build
-    
+
     runHook postBuild
   '';
 
   installPhase = ''
     runHook preInstall
-    
+
     mkdir -p $out/share/it-tools
     cp -r dist/* $out/share/it-tools/
-    
+
     runHook postInstall
   '';
 
