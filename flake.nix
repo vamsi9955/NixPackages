@@ -25,7 +25,7 @@
     psysonic.url = "github:Psysonic/psysonic";
     matugen.url = "github:InioX/Matugen";
     quickshell = {
-      url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
+      url = "github:quickshell-mirror/quickshell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
