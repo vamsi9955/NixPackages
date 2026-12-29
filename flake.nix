@@ -61,7 +61,7 @@
           archivebox = prev.callPackage ./pkgs/archivebox/package.nix {
             inherit pyproject-nix uv2nix pyproject-build-systems;
           };
-          yamtrack = pkgs.callPackage ./pkgs/yamtrack/default.nix {
+          yamtrack = prev.callPackage ./pkgs/yamtrack/default.nix {
             inherit pyproject-nix uv2nix pyproject-build-systems;
           };
           solidcraft = solidcraft.packages.${prev.stdenv.hostPlatform.system}.solidcraft;
