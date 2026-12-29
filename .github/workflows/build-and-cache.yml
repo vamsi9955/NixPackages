@@ -20,7 +20,7 @@ jobs:
           - omni-tools
           - mazanoke
           - yamtrack
-          - yamtrack-git
+          # - yamtrack-git
           - ab-download-manager
           - komf
           - solidcraft

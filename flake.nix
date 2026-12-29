@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    ## Python uv.lock packaging (used by archivebox, and later yamtrack)
+    ## Python uv.lock packaging (used by archivebox, and yamtrack)
     pyproject-nix = {
       url = "github:pyproject-nix/pyproject.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -61,6 +61,9 @@
           archivebox = prev.callPackage ./pkgs/archivebox/package.nix {
             inherit pyproject-nix uv2nix pyproject-build-systems;
           };
+          yamtrack = pkgs.callPackage ./pkgs/yamtrack/default.nix {
+            inherit pyproject-nix uv2nix pyproject-build-systems;
+          };
           solidcraft = solidcraft.packages.${prev.stdenv.hostPlatform.system}.solidcraft;
           linux-wallpaper-engine = linux-wallpaper-engine.packages.${prev.stdenv.hostPlatform.system}.default;
           matugen = matugen.packages.${prev.stdenv.hostPlatform.system}.default;
@@ -86,8 +89,7 @@
           networking-toolbox = pkgs.callPackage ./pkgs/networking-toolbox/package.nix { };
           omni-tools = pkgs.callPackage ./pkgs/omni-tools/package.nix { };
           mazanoke = pkgs.callPackage ./pkgs/mazanoke/package.nix { };
-          yamtrack = pkgs.callPackage ./pkgs/yamtrack/default.nix { };
-          yamtrack-git = pkgs.callPackage ./pkgs/yamtrack/yamtrack-git.nix { };
+          # yamtrack-git = pkgs.callPackage ./pkgs/yamtrack/yamtrack-git.nix { };
           ab-download-manager = pkgs.callPackage ./pkgs/ab-download-manager/package.nix { };
           komf = pkgs.callPackage ./pkgs/komf/package.nix { };
           archivebox = pkgs.callPackage ./pkgs/archivebox/package.nix {

@@ -105,7 +105,7 @@ jobs:
             ["mazanoke"]="civilblur/mazanoke|main"
             ["networking-toolbox"]="lissy93/networking-toolbox|main"
             ["omni-tools"]="iib0011/omni-tools|main"
-            ["yamtrack-git"]="FuzzyGrim/Yamtrack|master"
+            # ["yamtrack-git"]="FuzzyGrim/Yamtrack|master"
           )
 
           for pkg in "${!ROLLING_REPOS[@]}"; do
