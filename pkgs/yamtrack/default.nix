@@ -1,14 +1,14 @@
 { pkgs, python3, fetchFromGitHub }:
 
 let
-  version = "0.26.3";
+  version = "0.27.0";
 
   # Fetches the actual python code from GitHub
   src = fetchFromGitHub {
     owner = "FuzzyGrim";
     repo = "Yamtrack";
     rev = "v${version}";
-    hash = "sha256-laDjja0JOWByZCl6/oRonmSLK3i56gjsrKleQA5b9ec="; 
+    hash = "sha256-LOWSD1xGJCC/i5lJvpHlU5N4j2Y46tCfYy7DAP4cP2E="; 
   };
 
   python = python3;
