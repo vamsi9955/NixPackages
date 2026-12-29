@@ -13,14 +13,14 @@
 
 let
   pname = "yamtrack";
-  version = "0.26.3";
+  version = "0.27.0";
 
   src = fetchFromGitHub {
     owner = "FuzzyGrim";
     repo = "Yamtrack";
     rev = "v${version}";
     # Step 1: Run nix-build once to get the SRI hash for v0.26.3 and paste it here
-    hash = "sha256-laDjja0JOWByZCl6/oRonmSLK3i56gjsrKleQA5b9ec=";
+    hash = "sha256-LOWSD1xGJCC/i5lJvpHlU5N4j2Y46tCfYy7DAP4cP2E=";
   };
 
   workspace = uv2nix.lib.workspace.loadWorkspace {
