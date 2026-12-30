@@ -194,32 +194,16 @@
         "type": "github"
       }
     },
-    "nixpkgs_5": {
-      "locked": {
-        "lastModified": 1798271609,
-        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "08188e72276848880a783b2a36619fe3766f3173",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "psysonic": {
       "inputs": {
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1798507456,
-        "narHash": "sha256-suNd3LbxitJmsm851YqO6cCV3stNmuRQghj2xcHfFvs=",
+        "lastModified": 1798628812,
+        "narHash": "sha256-ooLrhEQWUwinF+P0XxOWwGHJwwK54XskbtGttF59s0o=",
         "owner": "Psysonic",
         "repo": "psysonic",
-        "rev": "87d5144a6402cd4a8444a0c0300ddb6fdffe4548",
+        "rev": "96507f7482d8a852d935caf04d0d9ff8bfe54c0a",
         "type": "github"
       },
       "original": {
@@ -303,26 +287,7 @@
         "pyproject-build-systems": "pyproject-build-systems",
         "pyproject-nix": "pyproject-nix",
         "quickshell": "quickshell",
-        "solidcraft": "solidcraft",
         "uv2nix": "uv2nix"
-      }
-    },
-    "solidcraft": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_5"
-      },
-      "locked": {
-        "lastModified": 1798588075,
-        "narHash": "sha256-62d1oj7oVxqBi7RVQ+I75DXofTw9SOnaLTkzBZf7mUY=",
-        "owner": "tangency-labs",
-        "repo": "solidcraft",
-        "rev": "d84b1cd6bc54f047d6f023a7a6f2e4274e0ebea0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "tangency-labs",
-        "repo": "solidcraft",
-        "type": "github"
       }
     },
     "systems": {
