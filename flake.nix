@@ -20,7 +20,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     ## Other flakes
-    solidcraft.url = "github:tangency-labs/solidcraft";
     linux-wallpaper-engine.url = "github:jagrat7/linux-wallpaper-engine";
     psysonic.url = "github:Psysonic/psysonic";
     matugen.url = "github:InioX/Matugen";
@@ -37,7 +36,6 @@
       pyproject-nix,
       uv2nix,
       pyproject-build-systems,
-      solidcraft,
       matugen,
       linux-wallpaper-engine,
       quickshell,
@@ -64,11 +62,11 @@
           yamtrack = prev.callPackage ./pkgs/yamtrack/default.nix {
             inherit pyproject-nix uv2nix pyproject-build-systems;
           };
-          solidcraft = solidcraft.packages.${prev.stdenv.hostPlatform.system}.solidcraft;
           linux-wallpaper-engine = linux-wallpaper-engine.packages.${prev.stdenv.hostPlatform.system}.default;
           matugen = matugen.packages.${prev.stdenv.hostPlatform.system}.default;
           quickshell = quickshell.packages.${prev.stdenv.hostPlatform.system}.default;
           psysonic = psysonic.packages.${prev.stdenv.hostPlatform.system}.psysonic;
+          solidcraft = prev.callPackage ./pkgs/solidcraft/package.nix { };
         };
       # 2. EXPORT ALL PACKAGES ACTUALLY IN THIS REPO
       packages = forEachSystem (
@@ -97,7 +95,7 @@
           yamtrack = pkgs.callPackage ./pkgs/yamtrack/default.nix {
             inherit pyproject-nix uv2nix pyproject-build-systems;
           };
-          solidcraft = solidcraft.packages.${system}.solidcraft;
+          solidcraft = pkgs.callPackage ./pkgs/solidcraft/package.nix { };
           linux-wallpaper-engine = linux-wallpaper-engine.packages.${system}.default;
           psysonic = psysonic.packages.${system}.psysonic;
           matugen = matugen.packages.${system}.default;

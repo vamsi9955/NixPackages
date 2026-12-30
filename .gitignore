@@ -1,5 +1,6 @@
-node_modules/
-result/
+# Nix build symlinks (e.g. result, result-bin, result-dev)
+result
+result-* 
 .env
 
 # OS & Editor files

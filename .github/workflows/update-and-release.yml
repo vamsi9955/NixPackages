@@ -131,6 +131,7 @@ jobs:
             ["grimmory"]="grimmory-tools/grimmory|.jar$"
             ["ab-download-manager"]="amir1376/ab-download-manager|linux_x64\.tar\.gz$"
             ["komf"]="Snd-R/komf|\.jar$"
+            ["solidcraft"]="tangency-labs/solidcraft|^solidcraft-[0-9].*-linux-x86_64\.tar\.gz$"
           )
 
           for pkg in "${!BINARY_REPOS[@]}"; do
