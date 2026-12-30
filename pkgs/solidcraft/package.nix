@@ -4,32 +4,26 @@
   fetchurl,
   autoPatchelfHook,
   makeWrapper,
-  alsa-lib,
   dbus,
-  fontconfig,
   libglvnd,
   libx11,
   libxcb,
   libxcursor,
   libxi,
   libxkbcommon,
-  libxrandr,
   vulkan-loader,
   wayland,
 }:
 
 let
   runtimeLibs = [
-    alsa-lib
     dbus
-    fontconfig
     libglvnd
     libx11
     libxcb
     libxcursor
     libxi
     libxkbcommon
-    libxrandr
     vulkan-loader
     wayland
     stdenv.cc.cc.lib
@@ -41,7 +35,7 @@ stdenv.mkDerivation {
 
   src = fetchurl {
     url = "https://github.com/tangency-labs/solidcraft/releases/download/v0.77.0/solidcraft-0.77.0-linux-x86_64.tar.gz";
-    # Step 1: Run nix-build once to get the real SRI hash and paste it here
+    # Keep the verified SRI hash you already generated
     hash = "sha256-7JaA6zqinywE19kOi4gpAbohp3sCYQGr8oA7+dlHfDA=";
   };
 
@@ -54,14 +48,15 @@ stdenv.mkDerivation {
 
   dontConfigure = true;
   dontBuild = true;
+  dontStrip = true;
 
   installPhase = ''
     runHook preInstall
 
     mkdir -p $out
-    cp -r ./* $out/
+    cp -r bin lib share $out/
 
-    # Wrap executables so dlopen'd Wayland/X11/Vulkan/OpenGL libs & NixOS GPU drivers are found
+    # Wrap executables so dlopen'd Wayland/X11/Vulkan/OpenGL/D-Bus libs & NixOS GPU drivers are found
     for bin in $out/bin/*; do
       if [ -f "$bin" ] && [ ! -L "$bin" ] && [ -x "$bin" ]; then
         wrapProgram "$bin" \
@@ -86,6 +81,7 @@ stdenv.mkDerivation {
     license = with licenses; [
       mit
       asl20
+      ofl
     ];
     mainProgram = "solidcraft";
     platforms = [ "x86_64-linux" ];
