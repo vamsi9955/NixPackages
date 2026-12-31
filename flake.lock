@@ -199,11 +199,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1798646984,
-        "narHash": "sha256-aid0A+HIPLqhM891MQvJChd3rNpEoyZgfrRiBL8OhD4=",
+        "lastModified": 1798722711,
+        "narHash": "sha256-0a/EYFxzCWWOBsSVDqqwjMMeB7xMFZRE2J335HMk0ao=",
         "owner": "Psysonic",
         "repo": "psysonic",
-        "rev": "bfc535f9b2b7afa9ecadc598b4cdf741a4157d4d",
+        "rev": "15c61a97121bbcbadd1afffd2d2d2da139f1b970",
         "type": "github"
       },
       "original": {
