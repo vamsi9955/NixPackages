@@ -83,11 +83,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797002169,
-        "narHash": "sha256-a0ZUPL5Cles5rABkIOVfsjxoaDVaUQgwk2BaQFUbFsU=",
+        "lastModified": 1798749247,
+        "narHash": "sha256-+SK0paGRq44XncMzZBiQYpm/VkQsgaZX2vwiM1v5BKY=",
         "owner": "jagrat7",
         "repo": "linux-wallpaper-engine",
-        "rev": "052452b3398edf2401512358e0527b33a0b45b7a",
+        "rev": "7b1c991bd797f2c705bea3e2b4966dbafa323abc",
         "type": "github"
       },
       "original": {
