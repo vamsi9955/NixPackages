@@ -12,8 +12,8 @@ buildNpmPackage rec {
   src = fetchFromGitHub {
     owner = "iib0011";
     repo = "omni-tools";
-    rev = "8c568e11bd532773a326c73b5f5271024ba46729";
-    hash = "sha256-YwIZGwMTYvSHeVY1dccv3aXii8wU0w8n9DyDlWsdn0A=";
+    rev = "ea7c58331f865c2b3fa3c6aaaa538854aeea2bb5";
+    hash = "sha256-PwhGnsT8gZMJLXmCTlx7TqQQY5CSuM5WXA8zNrLxR4s=";
   };
 
   npmDepsHash = "sha256-TPCrMwMGEJB3AquXyB+Ypl2dpgSH8QXK+UX+HSd9BkY=";
