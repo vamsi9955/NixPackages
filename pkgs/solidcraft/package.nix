@@ -31,12 +31,12 @@ let
 in
 stdenv.mkDerivation {
   pname = "solidcraft";
-  version = "0.79.0";
+  version = "0.80.0";
 
   src = fetchurl {
-    url = "https://github.com/tangency-labs/solidcraft/releases/download/v0.79.0/solidcraft-0.79.0-linux-x86_64.tar.gz";
+    url = "https://github.com/tangency-labs/solidcraft/releases/download/v0.80.0/solidcraft-0.80.0-linux-x86_64.tar.gz";
     # Keep the verified SRI hash you already generated
-    hash = "sha256-oIiIqkgdxk5EHlhlLx6LNWflLZv7M5SLs12n5+guNzE=";
+    hash = "sha256-pI7xV0ny31fPylSbntWp91R6W5S7uWM9VWhoPz+F0nI=";
   };
 
   nativeBuildInputs = [
